@@ -1,0 +1,19 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: retroshirt-mongo
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo-data:/data/db
+
+  redis:
+    image: redis:7
+    container_name: retroshirt-redis
+    restart: unless-stopped
+    ports:
+      - '6379:6379'
+
+volumes:
+  mongo-data:
